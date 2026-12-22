@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>단풍 앱즈 — danpung apps</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E🍁%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07060f;
+  --text:#f2ecff;
+  --muted:#9b93b8;
+  --line:rgba(255,255,255,.09);
+  --devil-a:#ff2e63;
+  --devil-b:#b44cff;
+  --neuro-a:#00f0ff;
+  --neuro-b:#ff2bd6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{overflow-x:hidden}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:var(--sans);
+  color:var(--text);
+  background:
+    radial-gradient(900px 540px at 88% -10%, rgba(255,43,110,.20), transparent 62%),
+    radial-gradient(820px 600px at -12% 18%, rgba(180,76,255,.18), transparent 60%),
+    radial-gradient(760px 520px at 50% 112%, rgba(0,240,255,.10), transparent 62%),
+    var(--bg);
+  -webkit-tap-highlight-color:transparent;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(180,76,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,76,255,.05) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 16%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(ellipse at 50% 16%,#000 18%,transparent 78%);
+}
+.wrap{
+  position:relative;z-index:1;
+  max-width:920px;margin:0 auto;
+  padding:clamp(28px,7vh,72px) 18px calc(34px + env(safe-area-inset-bottom));
+}
+.head{text-align:center;margin-bottom:clamp(22px,4.5vh,40px)}
+.leaf{
+  display:inline-grid;place-items:center;
+  width:64px;height:64px;border-radius:20px;
+  font-size:34px;line-height:1;
+  background:linear-gradient(145deg,rgba(255,46,99,.22),rgba(180,76,255,.22));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 0 34px rgba(255,46,99,.22),0 0 44px rgba(180,76,255,.16);
+  margin-bottom:14px;
+}
+.head h1{
+  margin:0;
+  font-family:var(--mono);
+  font-size:clamp(26px,6vw,38px);
+  letter-spacing:2px;
+  line-height:1.1;
+  background:linear-gradient(90deg,#ff6b8d,#c98bff 45%,#57f1ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.head p{margin:10px 0 0;color:var(--muted);font-size:14px;letter-spacing:.02em}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr;gap:18px}}
+
+.card{
+  --a:var(--devil-a);--b:var(--devil-b);
+  position:relative;display:flex;flex-direction:column;
+  min-height:190px;
+  padding:24px 22px 20px;
+  border-radius:22px;
+  text-decoration:none;color:var(--text);
+  background:linear-gradient(158deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  border:1px solid var(--line);
+  overflow:hidden;
+  isolation:isolate;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.card.neuro{--a:var(--neuro-a);--b:var(--neuro-b)}
+.card::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(280px 180px at 100% 0%, color-mix(in srgb, var(--a) 26%, transparent), transparent 70%),
+    radial-gradient(240px 200px at 0% 100%, color-mix(in srgb, var(--b) 20%, transparent), transparent 72%);
+  opacity:.9;
+}
+.card::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent);
+  opacity:.85;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb, var(--a) 55%, transparent);
+  box-shadow:0 14px 44px rgba(0,0,0,.42), 0 0 30px color-mix(in srgb, var(--a) 22%, transparent);
+  outline:none;
+}
+.card:active{transform:translateY(0)}
+.card .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.icon{
+  flex:none;width:56px;height:56px;border-radius:16px;
+  display:grid;place-items:center;font-size:30px;line-height:1;
+  background:linear-gradient(150deg, color-mix(in srgb, var(--a) 30%, #0b0a18), color-mix(in srgb, var(--b) 26%, #0b0a18));
+  border:1px solid color-mix(in srgb, var(--a) 42%, transparent);
+  box-shadow:0 0 22px color-mix(in srgb, var(--a) 28%, transparent);
+}
+.card h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.card.neuro h2{font-family:var(--mono);letter-spacing:.5px}
+.card .tag{display:block;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;color:color-mix(in srgb, var(--a) 80%, #fff);text-transform:uppercase}
+.card p{margin:0;color:#cfc7e6;font-size:13.5px;line-height:1.6;flex:1}
+.card .go{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:18px;padding-top:14px;
+  border-top:1px solid var(--line);
+  font-size:13px;font-weight:700;color:color-mix(in srgb, var(--a) 78%, #fff);
+}
+.card .go .arrow{
+  display:inline-grid;place-items:center;
+  width:30px;height:30px;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--a) 48%, transparent);
+  background:color-mix(in srgb, var(--a) 12%, transparent);
+  transition:transform .18s ease;
+}
+.card:hover .go .arrow{transform:translateX(3px)}
+.foot{
+  margin-top:28px;text-align:center;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:#6f688a;
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="leaf" aria-hidden="true">🍁</div>
+    <h1>DANPUNG APPS</h1>
+    <p>단풍이가 만든 앱들 · 링크 만료 없음</p>
+  </header>
+
+  <nav class="grid" aria-label="앱 목록">
+    <a class="card devil" href="devil-points/">
+      <div class="top">
+        <div class="icon" aria-hidden="true">😈</div>
+        <div>
+          <h2>악마 포인트</h2>
+          <span class="tag">Devil Points</span>
+        </div>
+      </div>
+      <p>선행과 악행 사이, 포인트를 쌓아 손에 넣는 게임. 레벨별 악마 캐릭터와 미션으로 포인트를 올려 봐.</p>
+      <div class="go">
+        <span>앱 열기</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+
+    <a class="card neuro" href="neuro-fist/">
+      <div class="top">
+        <div class="icon" aria-hidden="true">🤖</div>
+        <div>
+          <h2>NEURO//FIST</h2>
+          <span class="tag">Cyberpunk Coding Arena</span>
+        </div>
+      </div>
+      <p>영어 코드로 로봇을 움직여 복싱·태권도·주짓수·아크로바틱을 펼치는 사이버펑크 격투 아레나.</p>
+      <div class="go">
+        <span>앱 열기</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </nav>
+
+  <footer class="foot">DANPUNG-APPS · GITHUB PAGES</footer>
+</main>
+</body>
+</html>
